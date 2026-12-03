@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "EduCore Student Management System API",
+    "_postman_id": "a7b4f18e-4c11-4d30-9f4e-92c6c5d5a101",
+    "description": "Complete REST API collection for Spring Boot Student Management System with JWT Authentication and Role-Based Access Control.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8085/api" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) { pm.collectionVariables.set('token', json.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@college.edu\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Student",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"new.student\",\n  \"email\": \"new.student@college.edu\",\n  \"password\": \"Password@123\",\n  \"fullName\": \"New Student\",\n  \"department\": \"Computer Science\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Students",
+      "item": [
+        {
+          "name": "List Students (Paged & Filtered)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students?page=0&size=10"
+          }
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/students",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentNumber\": \"STU-2026-099\",\n  \"fullName\": \"Kiran Rao\",\n  \"email\": \"kiran.rao@student.college.edu\",\n  \"phone\": \"+91-9876500001\",\n  \"department\": \"Computer Science\",\n  \"academicYear\": \"1st Year\",\n  \"dateOfBirth\": \"2007-03-18\",\n  \"address\": \"12 Residency Road, Bengaluru\",\n  \"admissionDate\": \"2026-08-01\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/1"
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/students/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentNumber\": \"STU-2026-001\",\n  \"fullName\": \"Aarav Patel\",\n  \"email\": \"aarav.patel@student.college.edu\",\n  \"phone\": \"+91-9876543210\",\n  \"department\": \"Computer Science\",\n  \"academicYear\": \"4th Year\",\n  \"dateOfBirth\": \"2005-04-14\",\n  \"address\": \"14 MG Road, Bengaluru\",\n  \"admissionDate\": \"2024-08-01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/students/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Faculty",
+      "item": [
+        {
+          "name": "List Faculty",
+          "request": { "method": "GET", "url": "{{baseUrl}}/faculty" }
+        },
+        {
+          "name": "Create Faculty",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/faculty",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facultyNumber\": \"FAC-110\",\n  \"fullName\": \"Prof. Arjun Sen\",\n  \"email\": \"arjun.sen@college.edu\",\n  \"department\": \"Computer Science\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Faculty",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/faculty/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facultyNumber\": \"FAC-101\",\n  \"fullName\": \"Dr. Ananya Sharma\",\n  \"email\": \"ananya.sharma@college.edu\",\n  \"department\": \"Computer Science\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Faculty",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/faculty/1" }
+        }
+      ]
+    },
+    {
+      "name": "4. Courses & Enrollments",
+      "item": [
+        {
+          "name": "List Courses",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses" }
+        },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CS410\",\n  \"courseName\": \"Cloud Native Architecture\",\n  \"credits\": 4,\n  \"department\": \"Computer Science\",\n  \"facultyId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CS301\",\n  \"courseName\": \"Data Structures & Algorithms\",\n  \"credits\": 4,\n  \"department\": \"Computer Science\",\n  \"facultyId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Course",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/courses/1" }
+        },
+        {
+          "name": "Enroll Student in Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/enrollments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 4\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Attendance",
+      "item": [
+        {
+          "name": "Record Single Attendance",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/attendance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"attendanceDate\": \"2026-12-01\",\n  \"status\": \"PRESENT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Record Bulk Attendance",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/attendance/bulk",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": 1,\n  \"attendanceDate\": \"2026-12-02\",\n  \"entries\": [\n    { \"studentId\": 1, \"status\": \"PRESENT\" },\n    { \"studentId\": 2, \"status\": \"LATE\" }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Attendance",
+          "request": { "method": "GET", "url": "{{baseUrl}}/attendance" }
+        },
+        {
+          "name": "Get Attendance by Student",
+          "request": { "method": "GET", "url": "{{baseUrl}}/attendance/student/1" }
+        },
+        {
+          "name": "Get Attendance by Course",
+          "request": { "method": "GET", "url": "{{baseUrl}}/attendance/course/1" }
+        }
+      ]
+    },
+    {
+      "name": "6. Marks",
+      "item": [
+        {
+          "name": "Create Marks",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/marks",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"examType\": \"FINAL\",\n  \"marksObtained\": 91.5,\n  \"maximumMarks\": 100,\n  \"examDate\": \"2026-12-01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Marks",
+          "request": { "method": "GET", "url": "{{baseUrl}}/marks" }
+        },
+        {
+          "name": "Get Marks by Student",
+          "request": { "method": "GET", "url": "{{baseUrl}}/marks/student/1" }
+        },
+        {
+          "name": "Update Marks",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/marks/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"examType\": \"MIDTERM\",\n  \"marksObtained\": 90,\n  \"maximumMarks\": 100,\n  \"examDate\": \"2026-11-22\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Statistics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/statistics" }
+        },
+        {
+          "name": "Dashboard Attendance Trend",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/attendance?days=14" }
+        },
+        {
+          "name": "Recent Students",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/recent-students" }
+        }
+      ]
+    }
+  ]
+}
